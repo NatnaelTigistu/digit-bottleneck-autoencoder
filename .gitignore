@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+*.pt
+development_results/*
+!development_results/README.md
