@@ -1,0 +1,7 @@
+DATA: assignment
+python 3.12.16, torch 2.15.0+cpu, matplotlib 3.11.2, device cpu
+smallest ids: [5, 13]
+worst ids (d=2): [1572, 732]
+d=2 params=4354 epoch=30 val=0.05646 test=0.05313
+d=8 params=4744 epoch=30 val=0.03532 test=0.03242
+d=16 params=5264 epoch=30 val=0.03520 test=0.03260
