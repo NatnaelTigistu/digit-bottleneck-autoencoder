@@ -53,8 +53,11 @@ def main(mode, epochs=EPOCHS):
         source, res, fig = ROOT / "data/digits_autoencoder.csv", ROOT / "results", ROOT / "figures"
     else:
         res = fig = ROOT / "development_results"
+        res.mkdir(parents=True, exist_ok=True)
         source = res / "synthetic.csv"
         make_synthetic(source)
+    res.mkdir(parents=True, exist_ok=True)
+    fig.mkdir(parents=True, exist_ok=True)
     d = load(source)
     x_test, ids = d["test"][1], d["test"][0]
     history, table, recon, errors = [], [], {}, {}
