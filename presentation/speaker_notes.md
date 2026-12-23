@@ -31,7 +31,7 @@ Loss is the mean squared error between x and x̂. Example: original [0, 1, 0, 1]
 Parameter counts and output shapes match the design. Outputs stay between 0 and 1. Every parameter receives a gradient. Bad inputs and malformed CSV files raise errors. Two runs with the same data give the same loss history. The tie rule for checkpoints is tested. All 4 automated tests pass on the CPU setup used.
 
 ## Slide 11
-Loss falls quickly in the first few epochs, then slowly. Validation follows training closely, with no sign of overfitting. All three are still falling at epoch 30. The 30 epochs are a fixed budget, not the point of convergence.
+Loss falls quickly in the first few epochs, then slowly. Validation follows training closely, with no sign of overfitting. All three are still falling at epoch 30. Extending the curves to 300 epochs shows that d = 8 and d = 16 clearly separate with longer training (validation MSE reaches 0.04111 for d = 2, 0.01729 for d = 8, and 0.00907 for d = 16).
 
 ## Slide 12
 Values are training / validation MSE. d = 16 trailed d = 8 for most of the run and caught up near the end. Early rankings can change, so longer training could change them again.

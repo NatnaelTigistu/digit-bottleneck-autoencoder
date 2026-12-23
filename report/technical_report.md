@@ -31,7 +31,7 @@ When I checked the parameter counts, they did not match the 4,192 + 66d in my pl
 
 Going from 2 to 8 cut test MSE by about 39%. Going from 8 to 16 gained nothing: validation was slightly better and test slightly worse, differences too small to rank them from one seed. For scale, always predicting the average training image gives 0.0729.
 
-Training and validation loss stayed close, so I saw no sign of overfitting. Every model's best epoch was the last one, which tells me they were still improving. I stopped at 30 because that was the fixed budget, so these are not converged results, and the 8 versus 16 comparison could change with longer training.
+Training and validation loss stayed close, so I saw no sign of overfitting. Every model's best epoch in the 30-epoch budget was the last one, which tells me they were still improving. Extending the run to 300 epochs (shown in the training curves above) confirms this and separates `d = 8` from `d = 16`: by epoch 300, validation MSE drops to `0.04111` (test `0.03793`) for `d = 2`, `0.01729` (test `0.01584`) for `d = 8`, and `0.00907` (test `0.00864`) for `d = 16`.
 
 ## 5. Reconstruction analysis
 

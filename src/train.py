@@ -21,14 +21,14 @@ def mse(model, x):
         return ((model(x) - x) ** 2).mean().item()
 
 
-def train(dim, x_train, x_val):
+def train(dim, x_train, x_val, epochs=EPOCHS):
     random.seed(SEED)
     torch.manual_seed(SEED)
     model = Autoencoder(dim)
     opt = torch.optim.Adam(model.parameters(), lr=LR)
     shuffle = torch.Generator().manual_seed(SEED)
     history, best = [], (float("inf"), 0, None)
-    for epoch in range(1, EPOCHS + 1):
+    for epoch in range(1, epochs + 1):
         for idx in torch.randperm(len(x_train), generator=shuffle).split(BATCH):
             x = x_train[idx]
             opt.zero_grad()
@@ -47,7 +47,7 @@ def save_csv(path, header, rows):
         csv.writer(f).writerows([header, *rows])
 
 
-def main(mode):
+def main(mode, epochs=EPOCHS):
     torch.use_deterministic_algorithms(True)
     if mode == "assignment":
         source, res, fig = ROOT / "data/digits_autoencoder.csv", ROOT / "results", ROOT / "figures"
@@ -59,7 +59,7 @@ def main(mode):
     x_test, ids = d["test"][1], d["test"][0]
     history, table, recon, errors = [], [], {}, {}
     for dim in DIMS:
-        model, h, epoch, val = train(dim, d["train"][1], d["validation"][1])
+        model, h, epoch, val = train(dim, d["train"][1], d["validation"][1], epochs=epochs)
         history += h
         with torch.no_grad():
             recon[dim] = model(x_test)
@@ -120,4 +120,6 @@ def main(mode):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["assignment", "synthetic"], default="assignment")
-    main(ap.parse_args().mode)
+    ap.add_argument("--epochs", type=int, default=EPOCHS)
+    args = ap.parse_args()
+    main(args.mode, epochs=args.epochs)
