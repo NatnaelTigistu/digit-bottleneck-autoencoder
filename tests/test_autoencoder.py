@@ -42,7 +42,7 @@ class Tests(unittest.TestCase):
 
     def test_reproducible_and_earliest_best(self):
         x = torch.rand(64, 64, generator=torch.Generator().manual_seed(0))
-        a, b = train(2, x, x), train(2, x, x)
+        a, b = train(2, x, x, epochs=30), train(2, x, x, epochs=30)
         self.assertEqual(a[1], b[1])
         self.assertEqual(a[2], min(a[1], key=lambda r: (r[3], r[1]))[1])
         self.assertEqual(len(a[1]), 30)

@@ -13,7 +13,7 @@ from autoencoder import Autoencoder
 from data import load, make_synthetic
 
 ROOT = Path(__file__).resolve().parents[1]
-DIMS, EPOCHS, BATCH, SEED, LR = (2, 8, 16), 30, 64, 42, 0.001
+DIMS, EPOCHS, BATCH, SEED, LR = (2, 8, 16), 300, 64, 42, 0.001
 
 
 def mse(model, x):
