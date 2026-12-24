@@ -6,7 +6,6 @@ import platform
 import random
 from pathlib import Path
 import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import torch
 from autoencoder import Autoencoder
@@ -21,15 +20,16 @@ def mse(model, x):
         return ((model(x) - x) ** 2).mean().item()
 
 
-def train(dim, x_train, x_val, epochs=EPOCHS):
+def train(dim, x_train, x_val, epochs=EPOCHS, batch=BATCH, device="cpu", **arch):
+    x_train, x_val = x_train.to(device), x_val.to(device)
     random.seed(SEED)
     torch.manual_seed(SEED)
-    model = Autoencoder(dim)
+    model = Autoencoder(dim, **arch).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=LR)
     shuffle = torch.Generator().manual_seed(SEED)
     history, best = [], (float("inf"), 0, None)
     for epoch in range(1, epochs + 1):
-        for idx in torch.randperm(len(x_train), generator=shuffle).split(BATCH):
+        for idx in torch.randperm(len(x_train), generator=shuffle).split(batch):
             x = x_train[idx]
             opt.zero_grad()
             torch.nn.functional.mse_loss(model(x), x).backward()
@@ -48,6 +48,7 @@ def save_csv(path, header, rows):
 
 
 def main(mode, epochs=EPOCHS):
+    matplotlib.use("Agg")  # only when run as a script, so notebooks keep inline plots
     torch.use_deterministic_algorithms(True)
     if mode == "assignment":
         source, res, fig = ROOT / "data/digits_autoencoder.csv", ROOT / "results", ROOT / "figures"

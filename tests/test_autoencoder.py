@@ -23,6 +23,12 @@ class Tests(unittest.TestCase):
             ((m(x) - x) ** 2).mean().backward()
             self.assertTrue(all(p.grad is not None for p in m.parameters()))
 
+    def test_configurable_architecture(self):
+        m = Autoencoder(8, input_dim=784, hidden=(256, 128))
+        x = torch.rand(5, 784)
+        self.assertEqual(m.encoder(x).shape, (5, 8))
+        self.assertEqual(m(x).shape, x.shape)
+
     def test_bad_inputs(self):
         for x in (torch.zeros(2, 63), torch.full((1, 64), float("nan"))):
             with self.assertRaises(ValueError):

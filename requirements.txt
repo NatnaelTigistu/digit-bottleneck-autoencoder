@@ -1,4 +1,9 @@
 torch==2.15.0
+torchvision
 matplotlib==3.11.2
+seaborn
+scikit-learn
+pandas
+numpy
 nbclient
 ipykernel
