@@ -21,15 +21,15 @@ When I checked the parameter counts, they did not match the 4,192 + 66d in my pl
 
 | Latent | Parameters | Best epoch | Validation MSE | Test MSE |
 |---:|---:|---:|---:|---:|
-| 2 | 4,354 | 298 | 0.04111 | 0.03793 |
-| 8 | 4,744 | 299 | 0.01729 | 0.01584 |
-| 16 | 5,264 | 300 | 0.00907 | 0.00864 |
+| 2 | 4,354 | 298 | 0.04110 | 0.03797 |
+| 8 | 4,744 | 299 | 0.01729 | 0.01583 |
+| 16 | 5,264 | 299 | 0.00923 | 0.00861 |
 
 ![Training curves](../figures/training_curves.png)
 
 ![Test MSE](../figures/test_mse_comparison.png)
 
-Going from 2 to 8 cut test MSE by about 58% (`0.03793` to `0.01584`), and going from 8 to 16 cut it by another 45% (to `0.00864`). For scale, always predicting the average training image gives 0.0729.
+Going from 2 to 8 cut test MSE by about 58% (`0.03797` to `0.01583`), and going from 8 to 16 cut it by another 46% (to `0.00861`). For scale, always predicting the average training image gives 0.0729.
 
 Training and validation loss stayed close, so I saw no sign of overfitting. Unlike a short 30-epoch run where `d = 8` (`0.03242` test MSE) and `d = 16` (`0.03260`) appear tied, training for 300 epochs clearly separates all three bottleneck sizes.
 

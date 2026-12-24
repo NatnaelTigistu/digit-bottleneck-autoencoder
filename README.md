@@ -13,9 +13,9 @@ Tested with Python 3.12.16, torch 2.15.0+cpu, matplotlib 3.11.2.
 
 | d | parameters | test MSE |
 |--:|--:|--:|
-| 2 | 4,354 | 0.03793 |
-| 8 | 4,744 | 0.01584 |
-| 16 | 5,264 | 0.00864 |
+| 2 | 4,354 | 0.03797 |
+| 8 | 4,744 | 0.01583 |
+| 16 | 5,264 | 0.00861 |
 
 Layout: `src/` code, `tests/`, `notebooks/`, `results/`, `figures/`, `report/`, `presentation/`.
 Limitations: one seed, shallow dense network, MSE only, no classification test.

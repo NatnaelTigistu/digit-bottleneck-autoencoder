@@ -8,6 +8,7 @@ from pathlib import Path
 import matplotlib
 import matplotlib.pyplot as plt
 import torch
+torch.set_num_threads(1)
 from autoencoder import Autoencoder
 from data import load, make_synthetic
 
@@ -21,6 +22,7 @@ def mse(model, x):
 
 
 def train(dim, x_train, x_val, epochs=EPOCHS, batch=BATCH, device="cpu", **arch):
+    torch.set_num_threads(1)
     x_train, x_val = x_train.to(device), x_val.to(device)
     random.seed(SEED)
     torch.manual_seed(SEED)

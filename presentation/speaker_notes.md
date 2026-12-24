@@ -25,13 +25,13 @@ A linear layer has inputs × outputs weights plus one bias per output. Total = 4
 Loss is the mean squared error between x and x̂. Example: original [0, 1, 0, 1], output [0, 0.5, 0.5, 1]. Squared errors are [0, 0.25, 0.25, 0], so MSE = 0.125. Each batch: clear gradients, forward pass, loss, backward pass, update. Gradients pass through the decoder into the encoder. Lower MSE means a closer pixel-by-pixel match.
 
 ## Slide 9
-30 epochs, batch size 64, Adam with learning rate 0.001. Seed 42, reset before each model. Each model starts from scratch. Full train and validation MSE are recorded after every epoch. Keep the lowest validation MSE checkpoint, earliest on ties. Test data plays no part in training or selection. Identical conditions make the latent size the only design change.
+300 epochs, batch size 64, Adam with learning rate 0.001. Seed 42, reset before each model. Each model starts from scratch. Full train and validation MSE are recorded after every epoch. Keep the lowest validation MSE checkpoint, earliest on ties. Test data plays no part in training or selection. Identical conditions make the latent size the only design change.
 
 ## Slide 10
 Parameter counts and output shapes match the design. Outputs stay between 0 and 1. Every parameter receives a gradient. Bad inputs and malformed CSV files raise errors. Two runs with the same data give the same loss history. The tie rule for checkpoints is tested. All 4 automated tests pass on the CPU setup used.
 
 ## Slide 11
-Loss falls quickly in the first few epochs, then slowly. Validation follows training closely, with no sign of overfitting. All three are still falling at epoch 30. Extending the curves to 300 epochs shows that d = 8 and d = 16 clearly separate with longer training (validation MSE reaches 0.04111 for d = 2, 0.01729 for d = 8, and 0.00907 for d = 16).
+Loss falls quickly in the first few epochs, then slowly. Validation follows training closely, with no sign of overfitting. All three keep improving past epoch 30, and by 300 epochs d = 8 and d = 16 clearly separate (validation MSE reaches 0.04110 for d = 2, 0.01729 for d = 8, and 0.00923 for d = 16).
 
 ## Slide 12
 Values are training / validation MSE. d = 16 trailed d = 8 for most of the run and caught up near the end. Early rankings can change, so longer training could change them again.
@@ -52,7 +52,7 @@ Rows 1–2: smallest test IDs, 5 and 13. Rows 3–4: worst at d = 2, IDs 1572 an
 IDs 5 and 13 have lower error at d = 8 than at d = 16. IDs 1572 and 732 favour d = 16. Averages hide these differences between images. Four images are too few to say which kind of digit favours which size. Judge the models with both the average and individual reconstructions.
 
 ## Slide 18
-One seed, so small differences may be chance. Only 1,797 images at 8×8 resolution. A shallow dense network ignores pixel neighbourhoods. Training had not converged at 30 epochs. MSE need not match what a person sees. Latent codes were not tested for classification or retrieval. These results describe this setup, not autoencoders in general.
+One seed, so small differences may be chance. Only 1,797 images at 8×8 resolution. A shallow dense network ignores pixel neighbourhoods. Training was capped at 300 epochs. MSE need not match what a person sees. Latent codes were not tested for classification or retrieval. These results describe this setup, not autoencoders in general.
 
 ## Slide 19
 2 numbers were too few to keep most strokes. 8 numbers recovered the main outlines. 16 did not improve the test average over 8. Next: repeat with several seeds and train longer. Saved outputs for the walk-through: model_comparison.csv, per_image_mse.csv and the three figures. Answer so far: 8 is a reasonable size for this setup.
